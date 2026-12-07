@@ -1,0 +1,290 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #e5e7eb;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Top Controls (Hidden on Print) */
+.controls {
+  display: flex;
+  gap: 10px;
+}
+
+.bg-upload-btn,
+.print-btn {
+  background-color: #0b5d34;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  transition: background-color 0.2s;
+}
+
+.print-btn {
+  background-color: #1e293b;
+}
+
+.bg-upload-btn:hover {
+  background-color: #094929;
+}
+
+.print-btn:hover {
+  background-color: #0f172a;
+}
+
+/* Exact CR80 standard dimensions */
+.card-back {
+  width: 85.6mm;
+  height: 49.28mm;
+  background: linear-gradient(135deg, #f9fafb 0%, #f1f5f9 100%);
+  color: #111827;
+  border-radius: 3.18mm;
+  padding: 1.5mm 3.5mm 2.5mm 3.5mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  position: relative;
+  overflow: hidden;
+  border: 0.2mm solid #cbd5e1;
+}
+
+/* Dedicated Print-Safe Background Image */
+.card-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Seamless Inputs */
+input {
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  color: #111827;
+  padding: 0;
+  margin: 0;
+  border-radius: 0.5mm;
+}
+
+input:hover,
+input:focus {
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 0 0 0.2mm rgba(11, 93, 52, 0.45);
+}
+
+/* Top Barcode Row */
+.top-barcode-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2mm;
+  padding-left: 16mm;
+  z-index: 2;
+}
+
+.top-serial {
+  width: 24mm;
+  font-size: 5pt;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  padding-bottom: 0.5mm;
+}
+
+.barcode-1d-box {
+  flex: 1;
+  height: 5.5mm;
+  border: 0.2mm dashed #94a3b8;
+  background: rgba(255, 255, 255, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.barcode-1d-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+.barcode-1d-box span {
+  font-size: 4pt;
+  font-weight: 700;
+  color: #64748b;
+  text-align: center;
+}
+
+/* Main Wide PDF417 2D Barcode */
+.barcode-2d-box {
+  width: 73mm;
+  height: 14.5mm;
+  margin: 1mm auto 0 auto;
+  border: 0.2mm dashed #94a3b8;
+  background: rgba(255, 255, 255, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.barcode-2d-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+.barcode-2d-box span {
+  font-size: 5.5pt;
+  font-weight: 700;
+  color: #64748b;
+}
+
+/* Hide dashed borders once an image is uploaded */
+.barcode-1d-box:has(img:not([hidden])),
+.barcode-2d-box:has(img:not([hidden])) {
+  border: none;
+  background: transparent;
+}
+
+/* Middle Editable Section */
+.middle-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5mm;
+  padding-left: 1.5mm;
+  margin-top: 1.5mm;
+  z-index: 2;
+}
+
+.detail-line {
+  display: flex;
+  align-items: baseline;
+  gap: 1.2mm;
+}
+
+.detail-label {
+  font-size: 5.4pt;
+  font-weight: 700;
+  color: #1f2937;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.detail-input {
+  flex: 1;
+  font-size: 5.4pt;
+  font-weight: 700;
+  color: #111827;
+}
+
+/* Bottom Section */
+.bottom-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-left: 1.5mm;
+  margin-top: auto;
+  z-index: 2;
+}
+
+.legal-block {
+  flex: 1;
+  padding-right: 2mm;
+}
+
+.index-text {
+  font-size: 4.5pt;
+  line-height: 1.25;
+  color: #1f2937;
+  margin-bottom: 0.6mm;
+}
+
+.legal-list {
+  padding-left: 2.5mm;
+  font-size: 4.5pt;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #111827;
+}
+
+/* Bottom-Right Coat of Arms + Vertical Number */
+.bottom-right-emblem {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5mm;
+  flex-shrink: 0;
+}
+
+.mono-coat {
+  width: 11mm;
+  height: 10.5mm;
+  object-fit: contain;
+  filter: grayscale(100%) contrast(125%);
+  opacity: 0.85;
+}
+
+.vertical-serial {
+  width: 11mm;
+  font-size: 4.5pt;
+  font-weight: 700;
+  color: #374151;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-align: center;
+  height: 10.5mm;
+}
+
+/* Print optimization for exact physical scaling */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body {
+    background: none;
+    min-height: auto;
+  }
+  .controls {
+    display: none !important;
+  }
+  .card-back {
+    box-shadow: none;
+  }
+  .barcode-1d-box,
+  .barcode-2d-box {
+    border: none !important;
+    background: transparent !important;
+  }
+  input {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  @page {
+    size: 85.6mm 53.98mm;
+    margin: 0;
+  }
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Standard CR80 Card Back (85.6mm x 53.98mm)</title>
+  <link rel="stylesheet" href="back.css">
+</head>
+<body>
+
+  <!-- Top Controls (Hidden when printing) -->
+  <div class="controls">
+    <label class="bg-upload-btn">
+      Upload Background Image
+      <input type="file" id="bg-input" accept="image/*" hidden>
+    </label>
+    <button type="button" class="print-btn" onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <!-- CR80 Card Back (85.6mm x 53.98mm) -->
+  <div class="card-back" id="id-card-back">
+    <!-- Dedicated Print-Safe Background Image -->
+    <img id="card-bg" class="card-bg" src="" alt="" hidden>
+
+    <!-- Top Row: Serial Number & 1D Linear Barcode -->
+    <div class="top-barcode-row">
+      <input type="text" class="top-serial" value="0950018316973537">
+
+      <label class="barcode-1d-box" title="Click to upload top 1D barcode">
+        <img id="barcode1d-preview" src="" alt="" hidden>
+        <span id="barcode1d-placeholder">CLICK TO UPLOAD TOP 1D BARCODE</span>
+        <input type="file" id="barcode1d-input" accept="image/*" hidden>
+      </label>
+    </div>
+
+    <!-- Main Wide PDF417 2D Barcode -->
+    <label class="barcode-2d-box" title="Click to upload wide PDF417 barcode">
+      <img id="barcode2d-preview" src="" alt="" hidden>
+      <span id="barcode2d-placeholder">CLICK TO UPLOAD MAIN PDF417 BARCODE</span>
+      <input type="file" id="barcode2d-input" accept="image/*" hidden>
+    </label>
+
+    <!-- Middle Editable Section: Class & Endorsements -->
+    <div class="middle-details">
+      <div class="detail-line">
+        <span class="detail-label">CLASS OF LICENCE:</span>
+        <input type="text" class="detail-input" value="G-Articulated vehicles">
+      </div>
+      <div class="detail-line">
+        <span class="detail-label">ENDORSEMENTS:</span>
+        <input type="text" class="detail-input" value="X-Combined Tank/HAZ-MAT">
+      </div>
+    </div>
+
+    <!-- Bottom Section: Index Legend, Notices, Emblem & Vertical Serial -->
+    <div class="bottom-section">
+      <div class="legal-block">
+        <p class="index-text">
+          <strong>INDEX:</strong> BG-Blood group, F/MARKS-Facial marks, REP-No. of replacements<br>
+          REN-No. of renewals, HT-Height, GL-Glasses, D OF B-Date of birth
+        </p>
+        <ol class="legal-list">
+          <li>Misuse of this Licence is a violation of Federal Government Regulations</li>
+          <li>Replacement of this Licence may be subject to an administrative fee</li>
+        </ol>
+      </div>
+
+      <div class="bottom-right-emblem">
+        <img src="cout.png" alt="Coat of Arms" class="mono-coat">
+        <input type="text" class="vertical-serial" value="15-10-1966">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function bindImageUpload(inputId, previewId, placeholderId) {
+      const input = document.getElementById(inputId);
+      const preview = document.getElementById(previewId);
+      const placeholder = placeholderId ? document.getElementById(placeholderId) : null;
+
+      input.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          preview.src = event.target.result;
+          preview.hidden = false;
+          if (placeholder) placeholder.hidden = true;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    bindImageUpload('barcode1d-input', 'barcode1d-preview', 'barcode1d-placeholder');
+    bindImageUpload('barcode2d-input', 'barcode2d-preview', 'barcode2d-placeholder');
+    bindImageUpload('bg-input', 'card-bg', null);
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Standard CR80 Card (85.6mm x 53.98mm)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Background Upload & Print Controls (Hidden when printing) -->
+  <div class="controls">
+    <label class="bg-upload-btn">
+      Upload Background Image
+      <input type="file" id="bg-input" accept="image/*" hidden>
+    </label>
+    <button type="button" class="print-btn" onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <!-- CR80 Card (85.6mm x 53.98mm) -->
+  <div class="card" id="id-card">
+    <!-- Dedicated Print-Safe Background Image -->
+    <img id="card-bg" class="card-bg" src="" alt="" hidden>
+
+    <!-- Top Header -->
+    <div class="card-header">
+      <img src="cout.png" alt="Nigerian Coat of Arms" class="coat-of-arms">
+
+      <div class="header-titles">
+        <div class="country-title">FEDERAL REPUBLIC OF NIGERIA</div>
+        <div class="doc-banner">DRIVER'S LICENCE</div>
+      </div>
+
+      <div class="flag-box" role="img" aria-label="Nigerian Flag"></div>
+    </div>
+
+    <!-- Main Body -->
+    <div class="card-main">
+      <!-- Left Column: Expiry & Portrait -->
+      <div class="left-col">
+        <div class="expiry-row">
+          <span class="label-green">EXPIRES:</span>
+          <input type="text" class="val-expiry" value="04-23-2028">
+        </div>
+
+        <label class="photo-box" title="Click to upload portrait">
+          <img id="portrait-preview" src="" alt="" hidden>
+          <span id="photo-placeholder">PHOTO</span>
+          <input type="file" id="portrait-input" accept="image/*" hidden>
+        </label>
+      </div>
+
+      <!-- Right Column: Editable Details -->
+      <div class="right-col">
+        <!-- Name -->
+        <div class="field-row align-top">
+          <span class="label-green">NAME:</span>
+          <textarea class="val-name" rows="2">OVUVUEVUEVUE ENYETUENWUEVUE UGBEMUGBEM OSAS</textarea>
+        </div>
+
+        <!-- DL No & DOB -->
+        <div class="split-row">
+          <div class="field-row">
+            <span class="label-green">DL No.:</span>
+            <input type="text" class="val-bold" value="A123456789">
+          </div>
+          <div class="field-row">
+            <span class="label-green">DATE OF BIRTH</span>
+            <input type="text" class="val-bold" value="04-23-1982">
+          </div>
+        </div>
+
+        <!-- Sex & Class -->
+        <div class="split-row">
+          <div class="field-row">
+            <span class="label-green">SEX</span>
+            <input type="text" class="val-bold w-short" value="M">
+          </div>
+          <div class="field-row">
+            <span class="label-green">CLASS</span>
+            <input type="text" class="val-bold w-short" value="B">
+          </div>
+        </div>
+
+        <!-- Address -->
+        <div class="field-row align-top">
+          <span class="label-green">ADDRESS:</span>
+          <textarea class="val-address" rows="3">#27 CHAI GOBE CRESCENT,
+OWOROSUKO ESTATE,
+LAGOS</textarea>
+        </div>
+
+        <!-- Issue Date & Blood Type -->
+        <div class="split-row">
+          <div class="field-row">
+            <span class="label-green">DATE OF ISSUE</span>
+            <input type="text" class="val-bold" value="04-24-2024">
+          </div>
+          <div class="field-row">
+            <span class="label-green">BLOOD TYPE</span>
+            <input type="text" class="val-bold w-short" value="O">
+          </div>
+        </div>
+
+        <!-- State & Eyes -->
+        <div class="split-row">
+          <div class="field-row">
+            <span class="label-green">STATE OF ISSUE</span>
+            <input type="text" class="val-bold" value="LAGOS">
+          </div>
+          <div class="field-row">
+            <span class="label-green">EYES</span>
+            <input type="text" class="val-bold w-med" value="BROWN">
+          </div>
+        </div>
+
+        <!-- Restrictions & Height -->
+        <div class="split-row">
+          <div class="field-row">
+            <span class="label-green">RESTRICTIONS :</span>
+            <input type="text" class="val-bold w-short" value="">
+          </div>
+          <div class="field-row">
+            <span class="label-green">HEIGHT</span>
+            <input type="text" class="val-bold w-short" value="6'1&quot;">
+          </div>
+        </div>
+
+        <!-- Signature -->
+        <div class="signature-row">
+          <input type="text" class="val-signature" value="O. E. U. Ugbemugbem Osas">
+        </div>
+      </div>
+
+      <!-- Floating QR Code on Right -->
+      <label class="qr-box" title="Click to upload QR code">
+        <img id="qr-preview" src="" alt="" hidden>
+        <span id="qr-placeholder">QR</span>
+        <input type="file" id="qr-input" accept="image/*" hidden>
+      </label>
+    </div>
+
+    <!-- Bottom Footer -->
+    <div class="card-footer">
+      <div class="footer-emblems">
+        <div class="seal-circle"></div>
+        <img src="cout.png" alt="" class="footer-coat">
+      </div>
+
+      <div class="personal-no-box">
+        <span class="label-green">PERSONAL NO:</span>
+        <input type="text" class="val-personal" value="23456701234">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function bindImageUpload(inputId, previewId, placeholderId) {
+      const input = document.getElementById(inputId);
+      const preview = document.getElementById(previewId);
+      const placeholder = placeholderId ? document.getElementById(placeholderId) : null;
+
+      input.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          preview.src = event.target.result;
+          preview.hidden = false;
+          if (placeholder) placeholder.hidden = true;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    bindImageUpload('portrait-input', 'portrait-preview', 'photo-placeholder');
+    bindImageUpload('qr-input', 'qr-preview', 'qr-placeholder');
+    bindImageUpload('bg-input', 'card-bg', null);
+  </script>
+
+</body>
+</html>
